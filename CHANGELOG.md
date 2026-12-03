@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.13.0](https://github.com/cyfronet-fid/pl-discovery-hub/compare/v1.12.3...v1.13.0) (2026-12-03)
+
+
+### Features
+
+* [[#247](https://github.com/cyfronet-fid/pl-discovery-hub/issues/247)] replace Google Analytics with Matomo ([#249](https://github.com/cyfronet-fid/pl-discovery-hub/issues/249)) ([4ce9df6](https://github.com/cyfronet-fid/pl-discovery-hub/commit/4ce9df6cbd45a7f4e3dd5aec9dbb1c1e3d3b0c15))
+* **sentry:** tag backend events for one discovery hub project ([#250](https://github.com/cyfronet-fid/pl-discovery-hub/issues/250)) ([89c50e3](https://github.com/cyfronet-fid/pl-discovery-hub/commit/89c50e3e53152932414641499cc1d3cb957e4087))
+
+
+### Bug Fixes
+
+* [[#240](https://github.com/cyfronet-fid/pl-discovery-hub/issues/240)] improve request performance ([c5d358f](https://github.com/cyfronet-fid/pl-discovery-hub/commit/c5d358ff9beb15e1581055a44c1ad0f55910df66))
+* update CA certificates and run backend as non-root ([#242](https://github.com/cyfronet-fid/pl-discovery-hub/issues/242)) ([c36d707](https://github.com/cyfronet-fid/pl-discovery-hub/commit/c36d707afd828714cd844950ad395ecb2fc7a0c2))
+
 ## [1.12.3](https://github.com/cyfronet-fid/pl-discovery-hub/compare/v1.12.2...v1.12.3) (2026-10-14)
 
 
