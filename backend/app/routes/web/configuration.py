@@ -32,4 +32,5 @@ async def config():
         matomo_url=settings.MATOMO_URL if settings.MATOMO_ENABLED else None,
         matomo_site_id=settings.MATOMO_SITE_ID if settings.MATOMO_ENABLED else None,
         sentry=SentryConfigurationResponse.from_context(sentry_context),
+        collections_prefix=settings.COLLECTIONS_PREFIX,
     )

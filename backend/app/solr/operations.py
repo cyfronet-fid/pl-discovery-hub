@@ -315,4 +315,6 @@ def get_dep():
 def _get_solr_collection(collection: Collection, scope: Optional[str] = None):
     prefix_mapping = {"pl": "pl_", "eu": "", "": ""}
     actual_prefix = prefix_mapping.get(scope, settings.COLLECTIONS_PREFIX)
+    if settings.COLLECTIONS_PREFIX in ["beta_pl", "beta_pl_"]:
+        actual_prefix = "beta_pl_"
     return f"{actual_prefix}{collection}"

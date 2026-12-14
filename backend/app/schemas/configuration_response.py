@@ -51,3 +51,4 @@ class ConfigurationResponse(BaseModel):
     matomo_url: Optional[Url] = None
     matomo_site_id: Optional[int] = None
     sentry: Optional[SentryConfigurationResponse] = None
+    collections_prefix: Optional[str] = None

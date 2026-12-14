@@ -29,6 +29,7 @@ async def test_return_backend_config(app: FastAPI, client: AsyncClient) -> None:
         "matomo_url": None,
         "matomo_site_id": None,
         "sentry": None,
+        "collections_prefix": "test_",
     }
 
 
