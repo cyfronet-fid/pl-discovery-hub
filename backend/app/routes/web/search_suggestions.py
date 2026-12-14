@@ -2,7 +2,7 @@
 
 import asyncio
 import logging
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from fastapi import APIRouter, Depends, Query
 from httpx import AsyncClient
@@ -33,7 +33,6 @@ async def search_suggestions(
         3, description="Row count per collection", lt=10
     ),
     search=Depends(search_dep),
-    scope: Optional[str] = None,
 ) -> Dict[str, list[Dict]]:
     """
     Main function performing the search for suggestions.
@@ -60,7 +59,6 @@ async def search_suggestions(
                 fq,
                 results_per_collection,
                 search,
-                scope,
             )
             for col in collections
         ]
@@ -84,7 +82,6 @@ async def _search(
         3, description="Row count per collection", lt=10
     ),
     search=Depends(search_dep),
-    scope: Optional[str] = None,
 ) -> tuple[str, list[Any]]:
     """Performs the search in a single collection"""
     if "provider" in collection:
@@ -100,7 +97,6 @@ async def _search(
                 sort=DEFAULT_SORT,
                 rows=results_per_collection,
                 exact=exact,
-                scope=scope,
             )
     except SolrCollectionEmptyError as e:
         logger.error("Search suggestion request failure, %s: %r", collection, e)

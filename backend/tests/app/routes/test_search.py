@@ -47,7 +47,6 @@ async def test_post(
         rows=10,
         cursor="*",
         facets=None,
-        scope="",
     )
 
 
@@ -84,7 +83,6 @@ async def test_passes_all_query_params(
         rows=42,
         cursor="transparent",
         facets=None,
-        scope="",
     )
 
 
@@ -119,7 +117,6 @@ async def test_col_prefix_none_when_not_passed(
         rows=42,
         cursor="transparent",
         facets=None,
-        scope=None,
     )
 
 
@@ -163,7 +160,6 @@ async def test_passes_all_facets(
         sort=["score desc", "id asc"],
         rows=10,
         cursor="*",
-        scope="",
         facets={
             "faz": TermsFacet(
                 type="terms",

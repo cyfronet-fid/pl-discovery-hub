@@ -55,7 +55,6 @@ async def search_post(
     return_csv: bool = False,
     request: SearchRequest = Body(..., description="Request body"),
     search=Depends(search_dep),
-    scope: Optional[str] = None,
 ):
     """
     Do a search against the specified collection.
@@ -83,7 +82,6 @@ async def search_post(
             exact=exact,
             cursor=cursor,
             facets=request.facets,
-            scope=scope,
         )
         res_json = response.data
 
@@ -121,7 +119,6 @@ async def search_post_advanced(
     return_csv: bool = False,
     request: SearchRequest = Body(..., description="Request body"),
     search=Depends(search_advanced_dep),
-    scope: Optional[str] = None,
 ):
     """
     Do a search against the specified collection.
@@ -144,14 +141,13 @@ async def search_post_advanced(
             exact=exact,
             cursor=cursor,
             facets=request.facets,
-            scope=scope,
         )
 
         res_json = response.data
 
         # Extent the results with bundles
         if collection in [Collection.ALL_COLLECTION, Collection.BUNDLE]:
-            await extend_results_with_bundles(client, res_json, scope)
+            await extend_results_with_bundles(client, res_json)
     collection = response.collection
     out = await create_output(request_session, res_json, collection, sort_ui)
 
@@ -250,7 +246,7 @@ async def create_output(
 
 
 # pylint: disable=logging-fstring-interpolation, too-many-locals, useless-suppression
-async def extend_results_with_bundles(client, res_json, scope: Optional[str] = None):
+async def extend_results_with_bundles(client, res_json):
     """Extend bundles in search results with information about offers and services"""
 
     bundle_results = list(
@@ -274,7 +270,7 @@ async def extend_results_with_bundles(client, res_json, scope: Optional[str] = N
             offer_results = []
             for offer_id in offer_ids:
                 with suppress(SolrDocumentNotFoundError):
-                    response = await get(client, Collection.OFFER, offer_id, scope)
+                    response = await get(client, Collection.OFFER, offer_id)
                     item = response["doc"]
                     if item is None:
                         logger.warning(f"No offer with id={offer_id}")
@@ -291,7 +287,7 @@ async def extend_results_with_bundles(client, res_json, scope: Optional[str] = N
             service_results = []
             for service_id in services_ids:
                 with suppress(SolrDocumentNotFoundError):
-                    response = await get(client, Collection.SERVICE, service_id, scope)
+                    response = await get(client, Collection.SERVICE, service_id)
                     item = response["doc"]
                     if item is None:
                         logger.warning(f"No service with id={service_id}")
