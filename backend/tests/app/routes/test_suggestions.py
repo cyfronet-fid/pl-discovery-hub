@@ -44,7 +44,6 @@ async def test_suggestions_one_collection(
         sort=["score desc", "id asc"],
         rows=3,
         exact="false",
-        scope="",
     )
 
 
