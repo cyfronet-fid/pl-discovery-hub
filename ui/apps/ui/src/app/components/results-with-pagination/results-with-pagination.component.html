@@ -223,6 +223,8 @@
           [highlights]="highlights[result.id] ?? {}"
           [offers]="result.offers ?? []"
           [isResearchProduct]="result.isResearchProduct"
+          [isLinkedToOtherEntities]="result.isLinkedToOtherEntities ?? false"
+          [relatedResearchObjectUrl]="result.relatedResearchObjectUrl"
           [providerName]="result.providerName ?? []"
           [relatedServices]="result.relatedServices"
           [relatedOrganisations]="result.relatedOrganisations"

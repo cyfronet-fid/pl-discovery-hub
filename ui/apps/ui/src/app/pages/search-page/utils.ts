@@ -237,9 +237,13 @@ export function constructAdvancedSearchMetadata(
 
   const fq_m = filters.concat(fq_o);
 
-  const searchMetadata = {
+  const searchRouterParams = { ...routerParams };
+  delete searchRouterParams['browse_resources_id'];
+  delete searchRouterParams['browse_resources_title'];
+
+  return {
     rows: getMaxResultsByPage(),
-    ...routerParams,
+    ...searchRouterParams,
     ...metadata.params,
     exact: routerParams.exact.toString() === 'true' ? 'true' : 'false',
     q: queryChangerAdv(
@@ -248,33 +252,34 @@ export function constructAdvancedSearchMetadata(
     ),
     fq: fq_m,
   };
-  return searchMetadata;
 }
 
 export function constructStandardSearchMetadata(
   routerParams: ICustomRouteProps,
   metadata: ICollectionSearchMetadata
 ) {
-  const searchMetadata = {
+  const searchRouterParams = { ...routerParams };
+  delete searchRouterParams['browse_resources_id'];
+  delete searchRouterParams['browse_resources_title'];
+
+  return {
     rows: getMaxResultsByPage(),
-    ...routerParams,
+    ...searchRouterParams,
     ...metadata.params,
     exact: routerParams.exact.toString() === 'true' ? 'true' : 'false',
     q: queryChanger(routerParams.q, routerParams.exact.toString() === 'true'),
   };
-  return searchMetadata;
 }
 
 export function countDois(tags: string | string[]): number {
   const tagsArray = typeof tags === 'string' ? [tags] : tags;
   // Count the occurrences of doi tags
-  const doiCount = tagsArray.reduce((count, tag) => {
+  return tagsArray.reduce((count, tag) => {
     if (tag.startsWith('doi:')) {
       return count + 1;
     }
     return count;
   }, 0);
-  return doiCount;
 }
 
 export const getMaxResultsByPage = () =>

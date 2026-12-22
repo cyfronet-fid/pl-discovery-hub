@@ -32,6 +32,7 @@ class Collection(StrEnum):
     SERVICE = "service"
     PROVIDER = "provider"
     SOFTWARE = "software"
+    RESEARCH_OBJECT = "research_object"
     OFFER = "offer"
     PROJECT = "project"
 
