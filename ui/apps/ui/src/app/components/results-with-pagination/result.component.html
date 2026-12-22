@@ -31,7 +31,7 @@
 </ng-template>
 <div
   id="container"
-  [ngClass]="type.value === 'bundle' ? 'bundle_container' : 'nobundle'"
+  [ngClass]="{ bundle_container: type.value === 'bundle', nobundle: type.value !== 'bundle', research_object: type.value === 'research_object' }"
 >
 
   <div class="result-container-left">
@@ -313,6 +313,26 @@
         style="border-right: none !important"
         class="bottom-action-link"
       ></ess-pin>
+      <a
+        *ngIf="
+          (type.value === 'software' || type.value === 'dataset') &&
+          relatedResearchObjectUrl
+        "
+        [href]="relatedResearchObjectUrl"
+        class="browse-resources-link"
+      >
+        <span class="browse-resources-icon" aria-hidden="true"></span>
+        <span i18n>Part of Research Object</span>
+      </a>
+      <a
+        *ngIf="type.value === 'research_object' && isLinkedToOtherEntities"
+        [routerLink]="['/search', 'all_collection']"
+        [queryParams]="browseResourcesQueryParams"
+        class="browse-resources-link"
+      >
+        <span class="browse-resources-icon" aria-hidden="true"></span>
+        <span i18n>Browse related resources</span>
+      </a>
       <div *ngIf="collection === 'provider' || collection === 'organisation' || collection === 'catalogue' || type.value === 'data-source'">
         <ess-related-resources
           [pid]="this.pid ?? ''"

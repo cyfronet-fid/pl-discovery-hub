@@ -74,6 +74,25 @@ import { Observable, map } from 'rxjs';
                     Find tools and applications to support research.
                   </div>
                 </a>
+                <a
+                  [routerLink]="['/search', 'research_object']"
+                  [queryParams]="{
+                    q: (q$ | async),
+                    standard: (st$ | async),
+                    exact: (ex$ | async),
+                    radioValueAuthor: (radioValueAuthor$ | async),
+                    radioValueExact: (radioValueExact$ | async),
+                    radioValueTitle: (radioValueTitle$ | async),
+                    radioValueKeyword: (radioValueKeyword$ | async)
+                  }"
+                  class="item"
+                >
+                  <div class="title">Research Objects</div>
+                  <div class="desc">
+                    Explore research packages bundling resources with their
+                    metadata.
+                  </div>
+                </a>
               </div>
               <div class="right">
                 <div class="title">Research Outputs</div>

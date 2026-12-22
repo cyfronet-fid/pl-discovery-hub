@@ -900,7 +900,7 @@ h6 {
   .bottom-action-link {
     float: left;
     margin: 0 10px 0 0;
-    padding-right: 10px;
+    padding-right: 0;
     border-right: 1px solid #d9d9d9;
   }
 
@@ -1295,6 +1295,14 @@ h6 {
 
     .type-icon {
       background-image: url('assets/icon-type-provider.svg');
+    }
+  }
+
+  &.research_object {
+    border-color: #3b82c4;
+
+    .type-icon {
+      background-image: url('assets/icon-type-research-object.svg');
     }
   }
 }

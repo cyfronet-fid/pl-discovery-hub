@@ -8,6 +8,8 @@ import { CustomRoute } from '@collections/services/custom-route.service';
 import { toActiveFilters } from './utils';
 import { Router } from '@angular/router';
 import { removeFilterValue } from '@collections/filters-serializers/filters-serializers.utils';
+import { toArray } from '@collections/filters-serializers/utils';
+import { truncate } from 'lodash-es';
 
 @UntilDestroy()
 @Component({
@@ -39,13 +41,37 @@ import { removeFilterValue } from '@collections/filters-serializers/filters-seri
   `,
 })
 export class ActiveFiltersComponent {
-  activeFilters$: Observable<IActiveFilter[]> = this._customRoute.fqMap$.pipe(
-    filter(() => !!this._customRoute.collection()),
-    map((fqsMap) => {
+  activeFilters$: Observable<IActiveFilter[]> = this._customRoute.params$.pipe(
+    filter(({ collection }) => !!collection),
+    map((params) => {
       const collection = this._customRoute.collection();
       const filtersConfigs =
         this._filtersConfigsRepository.get(collection).filters;
-      return toActiveFilters(fqsMap, filtersConfigs);
+      const activeFilters = toActiveFilters(
+        this._customRoute.fqMap(),
+        filtersConfigs
+      );
+      const relatedObjectId = params['browse_resources_id'];
+      const hasRelatedIdentifierFilter = toArray(params.fq).some((fq) =>
+        fq.startsWith('related_identifiers:')
+      );
+
+      if (typeof relatedObjectId === 'string' && hasRelatedIdentifierFilter) {
+        const relatedObjectTitle = params['browse_resources_title'];
+        activeFilters.unshift({
+          filter: 'browse_resources',
+          value: relatedObjectId,
+          uiValue: truncate(
+            typeof relatedObjectTitle === 'string'
+              ? relatedObjectTitle
+              : relatedObjectId,
+            { length: 80, omission: '...' }
+          ),
+          label: 'Research Object',
+        });
+      }
+
+      return activeFilters;
     })
   );
 
@@ -56,6 +82,27 @@ export class ActiveFiltersComponent {
   ) {}
 
   async removeFilter(filter: string, value: string) {
+    if (filter === 'browse_resources') {
+      const escapedId = value.replace(/[\\"]/g, '\\$&');
+      const relatedIdentifierFilter = `related_identifiers:("${escapedId}")`;
+      const excludeObjectFilter = `-id:"${escapedId}"`;
+      const remainingFilters = this._customRoute
+        .fq()
+        .filter(
+          (fq) => fq !== relatedIdentifierFilter && fq !== excludeObjectFilter
+        );
+
+      await this._router.navigate([], {
+        queryParams: {
+          fq: remainingFilters,
+          browse_resources_id: null,
+          browse_resources_title: null,
+        },
+        queryParamsHandling: 'merge',
+      });
+      return;
+    }
+
     await this._router.navigate([], {
       queryParams: {
         fq: removeFilterValue(
@@ -73,6 +120,8 @@ export class ActiveFiltersComponent {
     await this._router.navigate([], {
       queryParams: {
         fq: [],
+        browse_resources_id: null,
+        browse_resources_title: null,
       },
       queryParamsHandling: 'merge',
     });

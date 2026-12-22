@@ -29,6 +29,8 @@ export interface IResult {
   date?: string;
   coloredTags?: IColoredTag[];
   secondaryTags?: ISecondaryTag[];
+  isLinkedToOtherEntities?: boolean;
+  relatedResearchObjectUrl?: string;
   accessRight?: AccessRight;
   license?: string | string[];
   languages?: string[];

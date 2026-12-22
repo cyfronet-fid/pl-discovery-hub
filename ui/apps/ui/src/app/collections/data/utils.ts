@@ -162,6 +162,16 @@ export const transformEoscNodes = (nodes: IFilterNode[]): IFilterNode[] => [
   })),
 ];
 
+export const transformTypes = (nodes: IFilterNode[]): IFilterNode[] => {
+  const typeMapping: Record<string, string> = {
+    research_object: 'research object',
+  };
+  return nodes.map((node) => ({
+    ...node,
+    name: node.name in typeMapping ? typeMapping[node.name] : node.name,
+  }));
+};
+
 export const transformCatalogueNames = (
   nodes: IFilterNode[]
 ): IFilterNode[] => {
@@ -185,6 +195,15 @@ export const transformCountryNames = (nodes: IFilterNode[]): IFilterNode[] => {
         : node.name,
   }));
 };
+
+export const findRelatedResearchObjectUrl = (
+  relatedIdentifiers?: string[]
+): string | undefined =>
+  relatedIdentifiers
+    ?.map((identifier) => identifier.trim())
+    .find((identifier) =>
+      /^https:\/\/w3id\.org\/ro-id\/[^/]+\/?$/.test(identifier)
+    );
 
 export const transformBoolean = (nodes: IFilterNode[]): IFilterNode[] => {
   return nodes.map((node) => {

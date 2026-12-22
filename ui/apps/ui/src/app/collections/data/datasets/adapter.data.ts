@@ -9,6 +9,7 @@ import {
 import { transformLanguages } from '@collections/data/shared-tags';
 import {
   constructIdentifierTag,
+  findRelatedResearchObjectUrl,
   parseStatistics,
   toInterPatternsSecondaryTag,
   toKeywordsSecondaryTag,
@@ -23,6 +24,9 @@ export const datasetsAdapter: IAdapter = {
   ): IResult => ({
     isResearchProduct: true,
     id: openAIREResult.id,
+    relatedResearchObjectUrl: findRelatedResearchObjectUrl(
+      openAIREResult.related_identifiers
+    ),
     title: openAIREResult?.title?.join(' ') || '',
     description: openAIREResult?.description?.join(' ') || '',
     languages: transformLanguages(openAIREResult?.language),

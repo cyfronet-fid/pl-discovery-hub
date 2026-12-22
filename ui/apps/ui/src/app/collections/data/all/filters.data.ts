@@ -9,6 +9,7 @@ import {
   transformBoolean,
   transformDataSourceNames,
   transformEoscNodes,
+  transformTypes,
 } from '@collections/data/utils';
 
 export const allCollectionsFilters: IFiltersConfig = {
@@ -33,6 +34,25 @@ export const allCollectionsFilters: IFiltersConfig = {
       tooltipText: '',
       expandArrow: true,
       transformNodes: transformEoscNodes,
+    },
+    {
+      id: 'research_object',
+      filter: 'research_object',
+      label: 'Type of Research Object',
+      type: 'multiselect',
+      defaultCollapsed: false,
+      tooltipText: '',
+      expandArrow: true,
+    },
+    {
+      id: 'is_linked_to_other_entities',
+      filter: 'is_linked_to_other_entities',
+      label: 'Links to other entities',
+      type: 'multiselect',
+      defaultCollapsed: false,
+      tooltipText: '',
+      transformNodes: transformBoolean,
+      expandArrow: true,
     },
     {
       id: 'related_organisation_titles',
@@ -68,6 +88,7 @@ export const allCollectionsFilters: IFiltersConfig = {
       defaultCollapsed: false,
       tooltipText: '',
       expandArrow: true,
+      transformNodes: transformTypes,
     },
 
     {

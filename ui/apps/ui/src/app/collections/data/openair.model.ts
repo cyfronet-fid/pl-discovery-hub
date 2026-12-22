@@ -28,6 +28,8 @@ export interface IOpenAIREResult {
   affiliation: string[];
   funder: string[];
   node: string;
+  is_linked_to_other_entities?: boolean;
+  related_identifiers?: string[];
 }
 
 export interface InstanceExportData {
