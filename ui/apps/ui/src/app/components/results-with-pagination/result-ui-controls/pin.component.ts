@@ -45,7 +45,7 @@ import { DEFAULT_SCOPE } from '@collections/services/custom-route.service';
         font-style: normal;
         font-weight: 500;
         line-height: 18px;
-        margin-right: 10px;
+        margin-right: 0;
       }
     `,
   ],

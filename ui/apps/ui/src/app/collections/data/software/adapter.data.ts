@@ -9,6 +9,7 @@ import {
 import { transformLanguages } from '@collections/data/shared-tags';
 import {
   constructIdentifierTag,
+  findRelatedResearchObjectUrl,
   parseStatistics,
   toInterPatternsSecondaryTag,
   toKeywordsSecondaryTag,
@@ -23,6 +24,9 @@ export const softwareAdapter: IAdapter = {
   ): IResult => ({
     isResearchProduct: true,
     id: openAIREResult.id,
+    relatedResearchObjectUrl: findRelatedResearchObjectUrl(
+      openAIREResult.related_identifiers
+    ),
     exportData: openAIREResult.exportation || [],
     title: openAIREResult?.title?.join(' ') || '',
     description: openAIREResult?.description?.join(' ') || '',
@@ -30,11 +34,13 @@ export const softwareAdapter: IAdapter = {
     languages: transformLanguages(openAIREResult?.language),
     license: openAIREResult?.license,
     date: formatPublicationDate(openAIREResult['publication_date']),
-    redirectUrl: `${
-      ConfigService.config?.eosc_explore_url
-    }/search/result?id=${encodeURIComponent(
-      openAIREResult?.id?.split('|')?.pop() || ''
-    )}`,
+    redirectUrl: openAIREResult.id.startsWith('https://w3id.org')
+      ? openAIREResult.id
+      : `${
+          ConfigService.config?.eosc_explore_url
+        }/search/result?id=${encodeURIComponent(
+          openAIREResult.id.split('|').pop() || ''
+        )}`,
     coloredTags: [],
     tags: [
       {

@@ -16,6 +16,7 @@ import { datasetsNavConfig } from './datasets/nav-config.data';
 import { softwareNavConfig } from './software/nav-config.data';
 import { dataSourcesNavConfig } from './data-sources/nav-config.data';
 import { servicesNavConfig } from '@collections/data/services/nav-config.data';
+import { researchObjectNavConfig } from '@collections/data/research-object/nav-config.data';
 
 import { guidelinesAdapter } from './guidelines/adapter.data';
 import { allCollectionsAdapter } from './all/adapter.data';
@@ -25,6 +26,7 @@ import { softwareAdapter } from './software/adapter.data';
 import { dataSourcesAdapter } from './data-sources/adapter.data';
 import { providersAdapter } from '@collections/data/providers/adapter.data';
 import { servicesAdapter } from '@collections/data/services/adapter.data';
+import { researchObjectAdapter } from '@collections/data/research-object/adapter.data';
 
 import { plDatasetsAdapter } from '../pl-data/datasets/adapter.data';
 import { plAllCollectionsAdapter } from '../pl-data/all/adapter.data';
@@ -40,6 +42,7 @@ import { datasetsSearchMetadata } from './datasets/search-metadata.data';
 import { softwareSearchMetadata } from './software/search-metadata.data';
 import { dataSourcesSearchMetadata } from './data-sources/search-metadata.data';
 import { servicesSearchMetadata } from '@collections/data/services/search-metadata.data';
+import { researchObjectSearchMetadata } from '@collections/data/research-object/search-metadata.data';
 
 import { allCollectionsFilters } from './all/filters.data';
 import { publicationsFilters } from './publications/filters.data';
@@ -49,6 +52,7 @@ import { dataSourcesFilters } from './data-sources/filters.data';
 import { guidelinesFilters } from './guidelines/filters.data';
 import { servicesFilters } from '@collections/data/services/filters.data';
 import { providersFilters } from '@collections/data/providers/filters.data';
+import { researchObjectFilters } from '@collections/data/research-object/filters.data';
 
 import { plDatasetsFilters } from '../pl-data/datasets/filters.data';
 import { plAllCollectionsFilters } from '@collections/pl-data/all/filters.data';
@@ -61,6 +65,7 @@ import { excludedServicesFilters } from '@collections/data/services/excluded.dat
 import { excludedDataSourcesFilters } from '@collections/data/data-sources/excluded.data';
 import { excludedGuidelinesFilters } from '@collections/data/guidelines/excluded.data';
 import { excludedProvidersFilters } from '@collections/data/providers/excluded.data';
+import { excludedResearchObjectFilters } from '@collections/data/research-object/excluded.data';
 
 import { plExcludedDatasetsFilters } from '@collections/pl-data/datasets/excluded.data';
 import { plExcludedAllCollectionsFilters } from '@collections/pl-data/all/excluded.data';
@@ -75,6 +80,7 @@ export const ADAPTERS: IAdapter[] = [
   datasetsAdapter,
   publicationsAdapter,
   softwareAdapter,
+  researchObjectAdapter,
   servicesAdapter,
   dataSourcesAdapter,
   providersAdapter,
@@ -86,6 +92,7 @@ export const PL_ADAPTERS: IAdapter[] = [
   plDatasetsAdapter,
   publicationsAdapter,
   softwareAdapter,
+  researchObjectAdapter,
   plServicesAdapter,
   plDataSourcesAdapter,
   plProvidersAdapter,
@@ -97,6 +104,7 @@ export const FILTERS: IFiltersConfig[] = [
   datasetsFilters,
   publicationsFilters,
   softwareFilters,
+  researchObjectFilters,
   servicesFilters,
   dataSourcesFilters,
   providersFilters,
@@ -108,6 +116,7 @@ export const PL_FILTERS: IFiltersConfig[] = [
   plDatasetsFilters,
   publicationsFilters,
   softwareFilters,
+  researchObjectFilters,
   servicesFilters,
   dataSourcesFilters,
   providersFilters,
@@ -121,6 +130,7 @@ export const EXCLUDED_FILTERS: IExcludedFiltersConfig[] = [
   excludedDatasetsFilters,
   excludedPublicationsFilters,
   excludedSoftwareFilters,
+  excludedResearchObjectFilters,
   excludedServicesFilters,
   excludedDataSourcesFilters,
   excludedProvidersFilters,
@@ -132,6 +142,7 @@ export const PL_EXCLUDED_FILTERS: IExcludedFiltersConfig[] = [
   plExcludedDatasetsFilters,
   excludedPublicationsFilters,
   plExcludedSoftwareFilters,
+  excludedResearchObjectFilters,
   excludedServicesFilters,
   excludedDataSourcesFilters,
   plExcludedProvidersFilters,
@@ -143,6 +154,7 @@ export const NAV_CONFIGS: ICollectionNavConfig[] = [
   datasetsNavConfig,
   publicationsNavConfig,
   softwareNavConfig,
+  researchObjectNavConfig,
   servicesNavConfig,
   dataSourcesNavConfig,
   providersNavConfig,
@@ -154,6 +166,7 @@ export const PL_NAV_CONFIGS: ICollectionNavConfig[] = [
   datasetsNavConfig,
   publicationsNavConfig,
   softwareNavConfig,
+  researchObjectNavConfig,
   servicesNavConfig,
   dataSourcesNavConfig,
   providersNavConfig,
@@ -165,6 +178,7 @@ export const SEARCH_METADATA: ICollectionSearchMetadata[] = [
   datasetsSearchMetadata,
   publicationsSearchMetadata,
   softwareSearchMetadata,
+  researchObjectSearchMetadata,
   servicesSearchMetadata,
   dataSourcesSearchMetadata,
   providersSearchMetadata,
@@ -176,6 +190,7 @@ export const PL_SEARCH_METADATA: ICollectionSearchMetadata[] = [
   datasetsSearchMetadata,
   publicationsSearchMetadata,
   softwareSearchMetadata,
+  researchObjectSearchMetadata,
   servicesSearchMetadata,
   dataSourcesSearchMetadata,
   providersSearchMetadata,

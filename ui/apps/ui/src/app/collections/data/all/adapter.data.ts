@@ -4,6 +4,7 @@ import { COLLECTION } from './search-metadata.data';
 import { IOpenAIREResult } from '@collections/data/openair.model';
 import {
   constructIdentifierTag,
+  findRelatedResearchObjectUrl,
   formatPublicationDate,
   toInterPatternsSecondaryTag,
 } from '@collections/data/utils';
@@ -37,12 +38,19 @@ export const redirectUrlAdapter = (
     case 'dataset':
     case 'publication':
     case 'software':
+    case 'research_object':
     case 'other':
-      return `${
-        ConfigService.config?.eosc_explore_url
-      }/search/result?id=${encodeURIComponent(
-        data.id?.split('|')?.pop() || ''
-      )}`;
+      return (
+        (type === 'research_object' ? data.url?.find((url) => !!url) : '') ||
+        (type === 'software' && data.id?.startsWith('https://w3id.org')
+          ? data.id
+          : '') ||
+        `${
+          ConfigService.config?.eosc_explore_url
+        }/search/result?id=${encodeURIComponent(
+          data.id?.split('|')?.pop() || ''
+        )}`
+      );
     case 'data source':
       return data?.pid
         ? `${
@@ -143,6 +151,7 @@ const extractDate = (
         : '';
     case 'publication':
     case 'software':
+    case 'research_object':
     case 'dataset':
     case 'other':
       return formatPublicationDate(data['publication_date']);
@@ -159,6 +168,7 @@ const setIsResearchProduct = (
   switch (data.type) {
     case 'publication':
     case 'software':
+    case 'research_object':
     case 'dataset':
     case 'other':
       return true;
@@ -176,22 +186,32 @@ export const allCollectionsAdapter: IAdapter = {
         IService &
         IGuideline &
         IBundle &
-        IProvider
+        IProvider & { research_object?: string | string[] }
     > & {
       id: string;
     }
   ): IResult => ({
     isResearchProduct: setIsResearchProduct(data),
+    isLinkedToOtherEntities: data.is_linked_to_other_entities === true,
+    relatedResearchObjectUrl: findRelatedResearchObjectUrl(
+      data.related_identifiers
+    ),
     id: data.id,
     pid: data.pid,
     serviceId: data.service_id,
     iid: data.iid?.[0],
     title: data?.title?.join(' ') || '',
     description: data?.description?.join(' ') || '',
-    documentType: data?.document_type,
+    documentType:
+      data.type === 'research_object'
+        ? toArray(data.research_object)
+        : data?.document_type,
     date: extractDate(data),
     languages: transformLanguages(data?.language),
-    redirectUrl: redirectUrlAdapter(data.type || '', data),
+    redirectUrl:
+      data.type === 'software' && data.id.startsWith('https://w3id.org')
+        ? data.id
+        : redirectUrlAdapter(data.type || '', data),
     logoUrl: logoUrlAdapter(data.type || '', data),
     orderUrl: orderUrlAdapter(data.type || '', data),
     exportData: data.exportation || [],

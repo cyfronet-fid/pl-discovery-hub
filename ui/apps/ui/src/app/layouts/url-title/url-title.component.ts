@@ -20,6 +20,10 @@ import { attachHighlightsToTxt, stripHighlightedFromHtml } from '../utils';
   </h6>`,
   styles: [
     `
+      b {
+        font-weight: 600;
+      }
+
       ::ng-deep .highlighted {
         background-color: #e8e7ff !important;
         padding: 0px;
