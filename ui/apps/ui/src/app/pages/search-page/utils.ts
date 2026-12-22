@@ -255,9 +255,13 @@ export function constructStandardSearchMetadata(
   routerParams: ICustomRouteProps,
   metadata: ICollectionSearchMetadata
 ) {
+  const searchRouterParams = { ...routerParams };
+  delete searchRouterParams['browse_resources_id'];
+  delete searchRouterParams['browse_resources_title'];
+
   const searchMetadata = {
     rows: getMaxResultsByPage(),
-    ...routerParams,
+    ...searchRouterParams,
     ...metadata.params,
     exact: routerParams.exact.toString() === 'true' ? 'true' : 'false',
     q: queryChanger(routerParams.q, routerParams.exact.toString() === 'true'),

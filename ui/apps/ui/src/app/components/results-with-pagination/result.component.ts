@@ -52,6 +52,8 @@ export class ResultComponent implements OnInit {
   @Input() orderUrl?: string;
 
   @Input() isResearchProduct = false;
+  @Input() isLinkedToOtherEntities = false;
+  @Input() relatedResearchObjectUrl?: string;
   @Input() description!: string;
 
   @Input() abbreviation!: string;
@@ -89,6 +91,21 @@ export class ResultComponent implements OnInit {
 
   @Input()
   type!: IValueWithLabel;
+
+  get browseResourcesQueryParams(): {
+    q: string;
+    fq: string[];
+    browse_resources_id: string;
+    browse_resources_title: string;
+  } {
+    const escapedId = this.id.replace(/[\\"]/g, '\\$&');
+    return {
+      q: '*',
+      browse_resources_id: this.id,
+      browse_resources_title: this.title || this.id,
+      fq: [`related_identifiers:("${escapedId}")`, `-id:"${escapedId}"`],
+    };
+  }
 
   @Input()
   tags: ITag[] = [];
@@ -141,6 +158,7 @@ export class ResultComponent implements OnInit {
     'publication',
     'dataset',
     'other',
+    'research_object',
   ];
 
   public readonly MP_RESOURCES_TO_SHOW_PIN_TO: string[] = [
@@ -364,6 +382,7 @@ export class ResultComponent implements OnInit {
         project: 'Project',
         organisation: 'Organisation',
         catalogue: 'Catalogue',
+        research_object: 'Research Object',
         'data source': 'Data Source',
         'interoperability guideline': 'Interoperability Guideline',
       };

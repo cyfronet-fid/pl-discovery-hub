@@ -2,6 +2,34 @@
   display: block;
 }
 
+.browse-resources-link {
+  display: flex;
+  align-items: center;
+  float: left;
+  margin: 0 10px 0 0;
+  padding: 0 10px 0 0;
+  border-left: 1px solid #d9d9d9;
+  color: #257b85;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.browse-resources-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-left: 10px;
+  background: url('/assets/resources.svg') no-repeat center;
+  background-size: 12px 12px;
+}
+
 .product-type-bar {
   display: flex;
   gap: 10px;
